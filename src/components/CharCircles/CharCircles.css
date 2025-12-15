@@ -1,0 +1,27 @@
+.char-circles {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: rgb(252, 221, 175);
+  border: 1px solid rgb(116, 116, 116);
+  position: relative;
+  top: 1px;
+}
+
+.filled {
+  background-color: #4caf50;
+}
+
+.char-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  margin-top: 6px;
+}

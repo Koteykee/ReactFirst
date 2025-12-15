@@ -1,0 +1,51 @@
+.cat-name {
+  margin: 14px;
+  font-size: 26px;
+}
+
+.description {
+  margin: 10px 10px 10px 0;
+}
+
+.links-container {
+  max-width: 500px;
+}
+
+.line {
+  border: none;
+  height: 2px;
+  background: #31bbfc;
+  border-radius: 1px;
+  margin: 10px 0;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.cat-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cat-img {
+  width: 500px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.cat {
+  font-size: 18px;
+}
+
+.text {
+  max-width: 700px;
+}
+
+@media (max-width: 900px) {
+  .cat-container {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 20px;
+  }
+}
