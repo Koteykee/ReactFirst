@@ -5,7 +5,7 @@ import { Header } from "./components/Header/Header";
 import { HomeView } from "./views/HomeView/HomeView";
 import { CatView } from "./views/CatView";
 
-export const App = () => {
+function App() {
   return (
     <BrowserRouter>
       <Header />
@@ -17,4 +17,6 @@ export const App = () => {
       </main>
     </BrowserRouter>
   );
-};
+}
+
+export default App;

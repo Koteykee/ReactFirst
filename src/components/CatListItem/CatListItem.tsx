@@ -1,18 +1,24 @@
 import { Link } from "react-router-dom";
-import "./CatListItem.css";
+import styles from "./CatListItem.module.css";
+import type { Cat } from "../../types/cat.type";
 
-export const CatListItem = () => {
+interface CatListItemProps {
+  cat: Cat;
+}
+
+export const CatListItem = ({ cat }: CatListItemProps) => {
   return (
-    <>
-      <div className="cat-list-item">
-        <div className="cat-img-wrapper">
-          <img className="cat-img preview" />
-          <img className="cat-img full" />
-        </div>
-        <Link to="/cat/id">
-          <p className="cat-name"></p>
-        </Link>
+    <div className={styles["cat-list-item"]}>
+      <div className={styles["cat-img-wrapper"]}>
+        <img
+          src={cat.url}
+          className={`${styles["cat-img"]} ${styles.preview}`}
+        />
+        <img src={cat.url} className={`${styles["cat-img"]} ${styles.full}`} />
       </div>
-    </>
+      <Link to={`/cat/${cat.id}`}>
+        <p className={styles["cat-name"]}>{cat.breeds[0].name}</p>
+      </Link>
+    </div>
   );
 };

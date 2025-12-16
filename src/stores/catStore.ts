@@ -1,15 +1,6 @@
 import { create } from "zustand";
 import { getRandomCat, getCatById } from "../api/api";
-
-/* ПЕРЕДЕЛАТЬ */
-
-export interface Cat {
-  id: string;
-  url: string;
-  width?: number;
-  height?: number;
-  // добавь поля, если API возвращает больше данных
-}
+import type { Cat } from "../types/cat.type";
 
 interface CatStore {
   cat: Cat | null;
