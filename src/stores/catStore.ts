@@ -1,30 +1,45 @@
 import { create } from "zustand";
-import { getRandomCat, getCatById } from "../api/api";
+
+import { getRandomCat, getCatById, getCatList } from "../api/api";
 import type { Cat } from "../types/cat.type";
 
 interface CatStore {
+  cats: Cat[];
   cat: Cat | null;
   catId: string;
   isLoading: boolean;
 
   setCatId: (id: string) => void;
+  fetchCatList: () => Promise<void>;
   fetchCatPage: () => Promise<void>;
   fetchRandomCat: () => Promise<void>;
 }
 
 export const useCatStore = create<CatStore>((set, get) => ({
+  cats: [],
   cat: null,
   isLoading: false,
   catId: "",
 
   setCatId: (id) => set({ catId: id }),
 
-  fetchCatPage: async () => {
+  fetchCatList: async () => {
     set({ isLoading: true });
     try {
-      const { catId } = get();
-      if (!catId) return;
+      const response = await getCatList();
+      set({ cats: response.data, isLoading: false });
+    } catch (error) {
+      console.log(error);
+      set({ isLoading: false });
+    }
+  },
 
+  fetchCatPage: async () => {
+    const { catId } = get();
+    if (!catId) return;
+
+    set({ isLoading: true });
+    try {
       const response = await getCatById(catId);
       set({ cat: response.data, isLoading: false });
     } catch (error) {

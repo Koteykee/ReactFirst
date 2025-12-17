@@ -1,8 +1,9 @@
 import { useEffect } from "react";
-import { BreedChars } from "../BreedChars/BreedChars";
-import styles from "./CatPage.module.css";
 import { useLocation, useParams } from "react-router-dom";
 import { useCatStore } from "../../stores/catStore";
+
+import { BreedChars } from "../BreedChars/BreedChars";
+import styles from "./CatPage.module.css";
 
 export const CatPage = () => {
   const { id } = useParams<{ id: string }>();

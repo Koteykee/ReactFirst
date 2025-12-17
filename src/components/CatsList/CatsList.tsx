@@ -1,24 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useCatStore } from "../../stores/catStore";
+
 import { CatListItem } from "../CatListItem/CatListItem";
 import styles from "./CatsList.module.css";
-import { getCatList } from "../../api/api";
-import type { Cat } from "../../types/cat.type";
 
 export const CatsList = () => {
-  const [cats, setCats] = useState<Cat[]>([]);
+  const { cats, fetchCatList, isLoading } = useCatStore();
 
   useEffect(() => {
-    const fetchCatList = async () => {
-      try {
-        const response = await getCatList();
-        setCats(response.data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-
     fetchCatList();
-  }, []);
+  }, [fetchCatList]);
+
+  if (isLoading) return <div className={styles["loader"]}></div>;
 
   return (
     <div className={styles["cats-container"]}>

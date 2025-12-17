@@ -1,9 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import "./App.css";
 
 import { Header } from "./components/Header/Header";
-import { HomeView } from "./views/HomeView/HomeView";
+import { HomeView } from "./views/HomeView";
 import { CatView } from "./views/CatView";
+import "./App.css";
 
 function App() {
   return (

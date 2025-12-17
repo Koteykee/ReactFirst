@@ -3,6 +3,7 @@ import type {
   Breed,
   NumericBreedStats,
 } from "../../types/cat.type";
+
 import { CharCircles } from "../CharCircles/CharCircles";
 import styles from "./BreedChars.module.css";
 

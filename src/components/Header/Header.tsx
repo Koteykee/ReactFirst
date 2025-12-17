@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import styles from "./Header.module.css";
 
 import { Search } from "../Search/Search";
 import { RandomCat } from "../RandomCat/RandomCat";
+import styles from "./Header.module.css";
 
 export const Header = () => {
   return (

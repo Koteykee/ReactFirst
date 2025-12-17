@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import styles from "./CatListItem.module.css";
+
 import type { Cat } from "../../types/cat.type";
+import styles from "./CatListItem.module.css";
 
 interface CatListItemProps {
   cat: Cat;
